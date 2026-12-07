@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Learning Hub</title>
+<style>
+:root{
+ --bg:#f4f6fb;--card:#fff;--primary:#6558d3;
+ --dark:#20243a;--muted:#778099;--green:#20a477;
+ --border:#e8eaf2;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--dark);
+ font-family:Arial,sans-serif;
+}
+header{
+ background:linear-gradient(120deg,#292b59,#6558d3);
+ color:white;padding:25px 6%;
+}
+.header-row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800}
+header p{margin:8px 0 0;color:#dedbff}
+.container{max-width:1150px;margin:25px auto;padding:0 18px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{
+ border:0;padding:13px 20px;border-radius:12px;
+ background:white;color:var(--dark);font-weight:bold;cursor:pointer;
+}
+.tab.active{background:var(--primary);color:white}
+.panel{display:none}
+.panel.active{display:block}
+.card{
+ background:var(--card);padding:22px;border-radius:17px;
+ border:1px solid var(--border);margin-bottom:17px;
+ box-shadow:0 4px 15px #25244a08;
+}
+h2{font-size:21px;margin:0 0 15px}
+h3{font-size:17px;margin:0 0 10px}
+p{line-height:1.6}
+.muted{color:var(--muted)}
+input,select{
+ width:100%;padding:13px;border:1px solid var(--border);
+ border-radius:10px;font-size:15px;margin:7px 0 14px;
+ background:white;
+}
+button{
+ border:0;border-radius:10px;padding:12px 17px;
+ background:var(--primary);color:white;font-weight:bold;cursor:pointer;
+}
+button:hover{opacity:.88}
+button.secondary{background:#eeeefe;color:#5145b2}
+button.green{background:var(--green)}
+button.red{background:#e65d69}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.stat{font-size:28px;font-weight:800;color:var(--primary);margin-top:7px}
+.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#efedff;color:#5548bd;font-size:12px;font-weight:bold}
+.topic{border:1px solid var(--border);border-radius:14px;padding:17px}
+.topic .emoji{font-size:32px;margin-bottom:10px}
+.progress{height:9px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--green);width:0}
+.question{font-size:18px;font-weight:bold;margin:15px 0}
+.answer{
+ display:block;width:100%;text-align:left;margin:8px 0;
+ background:#f2f1ff;color:#38345c;border:1px solid #e3e0ff;
+}
+.answer:hover{background:#e2dfff}
+.feedback{padding:12px;border-radius:10px;margin:12px 0;display:none}
+.good{background:#e5f8ef;color:#14784f}
+.bad{background:#fff0ed;color:#b34435}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:#f7f7fc}
+.table-wrap{overflow-x:auto}
+.small{font-size:13px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header-row">
+  <div>
+   <div class="brand">🎓 DIGITAL LEARNING HUB</div>
+   <p>Суралцахуй • Тоглоом • Үнэлгээ • Ахиц</p>
+  </div>
+  <span class="tag">8-р анги | Нийгэм судлал</span>
+ </div>
+</header>
+
+<div class="container">
+
+ <div class="tabs">
+  <button class="tab active" onclick="showPanel('student',this)">👨‍🎓 Сурагч</button>
+  <button class="tab" onclick="showPanel('teacher',this)">👩‍🏫 Багш</button>
+  <button class="tab" onclick="showPanel('results',this)">📊 Үр дүн</button>
+ </div>
+
+ <!-- СУРАГЧИЙН ХЭСЭГ -->
+ <section id="student" class="panel active">
+
+  <div id="loginBox" class="card">
+   <h2>👋 Сурагчийн нэвтрэх хэсэг</h2>
+   <p class="muted">Өөрийн мэдээллийг оруулж сургалтын ертөнцөд нэвтэрнэ үү.</p>
+   <label>Овог</label>
+   <input id="surname" placeholder="Овгоо бичнэ үү">
+   <label>Нэр</label>
+   <input id="studentName" placeholder="Нэрээ бичнэ үү">
+   <label>Анги</label>
+   <select id="studentClass">
+    <option value="8-1">8-1</option>
+    <option value="8-2">8-2</option>
+    <option value="8-3">8-3</option>
+    <option value="8-4">8-4</option>
+    <option value="8-5">8-5</option>
+   </select>
+   <button onclick="login()">Нэвтрэх →</button>
+  </div>
+
+  <div id="studentArea" class="hidden">
+   <div class="card">
+    <div class="header-row">
+     <div>
+      <span class="tag">МИНИЙ СУРАЛЦАХУЙ</span>
+      <h2 id="welcome">Сайн байна уу!</h2>
+      <p class="muted" id="classInfo"></p>
+     </div>
+     <button class="secondary" onclick="logout()">Гарах</button>
+    </div>
+    <div class="grid">
+     <div><span class="muted">Миний оноо</span><div class="stat" id="myScore">0</div></div>
+     <div><span class="muted">Биелүүлсэн даалгавар</span><div class="stat" id="myTasks">0</div></div>
+     <div><span class="muted">Цуглуулсан блок</span><div class="stat" id="myBlocks">0</div></div>
+    </div>
+   </div>
+
+   <div class="card">
+    <h2>🗺️ Суралцах аялал</h2>
+    <p class="muted">Бүлэг сэдвээ сонгож, мэдээлэлтэй танилцаад даалгавраа гүйцэтгээрэй.</p>
+    <div class="grid" id="topics"></div>
+   </div>
+
+   <div id="lessonBox" class="card hidden">
+    <button class="secondary" onclick="closeLesson()">← Буцах</button>
+    <div id="lessonContent"></div>
+    <div id="gameArea"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- БАГШИЙН ХЭСЭГ -->
+ <section id="teacher" class="panel">
+  <div class="card">
+   <h2>👩‍🏫 Багшийн удирдлага</h2>
+   <p class="muted">Сурагчдын явц, дэвтрийн үйл ажиллагаа, даалгаврын гүйцэтгэлийг хянах хэсэг.</p>
+   <div class="grid">
+    <div><span class="muted">Нийт сурагч</span><div class="stat" id="totalStudents">0</div></div>
+    <div><span class="muted">Даалгавар биелүүлсэн</span><div class="stat" id="totalTasks">0</div></div>
+    <div><span class="muted">Дундаж оноо</span><div class="stat" id="averageScore">0</div></div>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2>➕ Сурагч бүртгэх</h2>
+   <div class="grid">
+    <input id="newSurname" placeholder="Овог">
+    <input id="newName" placeholder="Нэр">
+    <select id="newClass">
+     <option>8-1</option><option>8-2</option><option>8-3</option>
+     <option>8-4</option><option>8-5</option>
+    </select>
+   </div>
+   <button onclick="addStudent()">Сурагч нэмэх</button>
+  </div>
+
+  <div class="card">
+   <h2>📒 Дэвтрийн үйл ажиллагааны үнэлгээ</h2>
+   <p class="muted small">Сурагчийг сонгож, дэвтрийн ажлын төлөв болон оноог шинэчилнэ.</p>
+   <label>Сурагч сонгох</label>
+   <select id="evaluationStudent"></select>
+   <label>Дэвтрийн үйл ажиллагааны төлөв</label>
+   <select id="notebookStatus">
+    <option value="Шалгаагүй">Шалгаагүй</option>
+    <option value="Бүрэн">Бүрэн</option>
+    <option value="Дутуу">Дутуу</option>
+    <option value="Хийгээгүй">Хийгээгүй</option>
+    <option value="Чөлөөлсөн">Чөлөөлсөн</option>
+   </select>
+   <label>Үнэлгээ (0–100)</label>
+   <input id="notebookGrade" type="number" min="0" max="100" placeholder="Жишээ: 90">
+   <button class="green" onclick="saveEvaluation()">Үнэлгээ хадгалах</button>
+  </div>
+
+  <div class="card">
+   <h2>👥 Сурагчдын явцын мэдээлэл</h2>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Сурагч</th><th>Анги</th><th>Оноо</th>
+       <th>Даалгавар</th><th>Дэвтрийн төлөв</th><th>Үнэлгээ</th>
+      </tr>
+     </thead>
+     <tbody id="studentTable"></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <!-- ҮР ДҮН -->
+ <section id="results" class="panel">
+  <div class="card">
+   <h2>📊 Сургалтын үр дүн</h2>
+   <p class="muted">Платформд бүртгэгдсэн сурагчдын мэдээллийн нэгтгэл.</p>
+   <div class="grid">
+    <div><span class="muted">Бүртгэлтэй сурагч</span><div class="stat" id="rStudents">0</div></div>
+    <div><span class="muted">Нийт оноо</span><div class="stat" id="rScore">0</div></div>
+    <div><span class="muted">Нийт гүйцэтгэл</span><div class="stat" id="rTasks">0</div></div>
+   </div>
+  </div>
+  <div class="card">
+   <h2>📈 Сурагчдын ахиц</h2>
+   <div id="progressList"></div>
+  </div>
+ </section>
+
+</div>
+<footer> DIGITAL LEARNING HUB © 2026 | Сургалтын цахим орчин</footer>
+
+<script>
+const defaultTopics = [
+ {
+  id:1,emoji:"🏛️",title:"Соёл ба хэм хэмжээ",
+  desc:"Соёлын тухай ойлголт, хэм хэмжээний төрөл",
+  lesson:"Соёл гэдэг нь нийгмийн гишүүдийн бүтээсэн үнэт зүйл, мэдлэг, итгэл үнэмшил, зан үйл, хэв маягийн цогц юм. Нийгэмд хүмүүсийн харилцааг зохицуулдаг хэм хэмжээ байдаг. Албан ёсны хэм хэмжээнд хууль, дүрэм; албан бус хэм хэмжээнд ёс заншил, ёс суртахуун багтана.",
+  questions:[
+   {q:"Хууль, дүрэм аль хэм хэмжээнд хамаарах вэ?",a:["Албан ёсны","Албан бус","Хувийн"],correct:0,why:"Хууль, дүрэм нь албан ёсоор батлагдсан зохицуулалт юм."},
+   {q:"Мэндлэх, хүндлэх зан үйл аль нь вэ?",a:["Албан бус хэм хэмжээ","Хууль","Торгууль"],correct:0,why:"Мэндлэх, хүндлэх нь нийгмийн заншил, ёс суртахууны жишээ юм."},
+   {q:"Соёлын нэг жишээг сонгоно уу.",a:["Зөвхөн барилга","Хэл, зан заншил","Зөвхөн мөнгө"],correct:1,why:"Хэл, зан заншил нь соёлын бүрэлдэхүүн хэсэг юм."}
+  ]
+ },
+ {
+  id:2,emoji:"👨‍👩‍👧",title:"Гэр бүлийн соёлын олон янз байдал",
+  desc:"Гэр бүлийн үнэт зүйл, уламжлал, ялгаатай байдал",
+  lesson:"Гэр бүл бүр өөрийн гэсэн уламжлал, үнэт зүйл, харилцааны хэв маягтай. Гэр бүлийн соёлын олон янз байдал нь хүмүүсийн амьдралын хэв маяг, зан заншил, үзэл бодлын ялгаанаас илэрдэг. Бусдын ялгаатай байдлыг хүндэтгэх нь нийгмийн харилцааны чухал чадвар юм.",
+  questions:[
+   {q:"Гэр бүлийн соёлын ялгааг хэрхэн хүлээн авах вэ?",a:["Хүндэтгэх","Дооглох","Үл тоох"],correct:0,why:"Ялгаатай байдлыг хүндэтгэх нь зөв харилцааны үндэс."},
+   {q:"Гэр бүлийн уламжлалын жишээ аль вэ?",a:["Хамтдаа баяр тэмдэглэх","Хичээл таслах","Дүрэм зөрчих"],correct:0,why:"Хамтдаа баяр тэмдэглэх нь гэр бүлийн уламжлал байж болно."},
+   {q:"Гэр бүлийн соёл юугаар ялгаатай байж болох вэ?",a:["Зан заншил, үнэт зүйл","Зөвхөн нас","Зөвхөн өндөр"],correct:0,why:"Гэр бүл бүр өөрийн зан заншил, үнэт зүйлтэй."}
+  ]
+ },
+ {
+  id:3,emoji:"🤝",title:"Хамтын удирдлага",
+  desc:"Хамтын шийдвэр, оролцоо, хариуцлага",
+  lesson:"Хамтын удирдлага гэдэг нь бүлэг, хамт олон нийтлэг асуудлаа хэлэлцэж, гишүүдийн оролцоотойгоор шийдвэр гаргах үйл явц юм. Хамтын шийдвэр гаргалтад хүн бүр санал бодлоо илэрхийлэх, бусдыг сонсох, хариуцлага хүлээх нь чухал.",
+  questions:[
+   {q:"Хамтын шийдвэр гаргахад юу чухал вэ?",a:["Нэг хүний тушаал","Бүх гишүүний оролцоо","Бусдыг сонсохгүй байх"],correct:1,why:"Хамтын шийдвэрт гишүүдийн оролцоо чухал."},
+   {q:"Хэлэлцүүлгийн үед ямар үйлдэл зөв бэ?",a:["Бусдыг сонсох","Яриаг таслах","Санал зөрсөн хүнийг үл хүндэтгэх"],correct:0,why:"Бусдыг сонсох нь хамтын шийдвэрийн үндэс."},
+   {q:"Хамтын шийдвэрийн дараа гишүүд яах ёстой вэ?",a:["Хариуцлага хүлээх","Бусдад тохох","Оролцохгүй байх"],correct:0,why:"Шийдвэрийг хэрэгжүүлэхэд гишүүд хариуцлага хүлээнэ."}
+  ]
+ }
+];
+
+let students = JSON.parse(localStorage.getItem("dlh_students")||"[]");
+let current = null;
+let currentTopic = null;
+let questionIndex = 0;
+let sessionCorrect = 0;
+
+function save(){
+ localStorage.setItem("dlh_students",JSON.stringify(students));
+}
+
+function showPanel(id,btn){
+ document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ btn.classList.add("active");
+ if(id==="teacher"||id==="results") renderAll();
+}
+
+function login(){
+ const surname=document.getElementById("surname").value.trim();
+ const name=document.getElementById("studentName").value.trim();
+ const cls=document.getElementById("studentClass").value;
+ if(!surname||!name){alert("Овог, нэрээ бүрэн оруулна уу.");return;}
+ let s=students.find(x=>x.surname.toLowerCase()===surname.toLowerCase()
+ &&x.name.toLowerCase()===name.toLowerCase()&&x.className===cls);
+ if(!s){
+  s={id:Date.now(),surname,name,className:cls,score:0,
+  tasks:0,blocks:0,completed:[],notebook:"Шалгаагүй",grade:0};
+  students.push(s);save();
+ }
+ current=s;
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("studentArea").classList.remove("hidden");
+ updateStudent();
+ renderTopics();
+}
+
+function logout(){
+ current=null;
+ document.getElementById("loginBox").classList.remove("hidden");
+ document.getElementById("studentArea").classList.add("hidden");
+ closeLesson();
+}
+
+function updateStudent(){
+ if(!current)return;
+ document.getElementById("welcome").textContent="Сайн байна уу, "+current.name+"!";
+ document.getElementById("classInfo").textContent=current.className+" анги";
+ document.getElementById("myScore").textContent=current.score;
+ document.getElementById("myTasks").textContent=current.tasks;
+ document.getElementById("myBlocks").textContent=current.blocks;
+}
+
+function renderTopics(){
+ const box=document.getElementById("topics");
+ box.innerHTML="";
+ defaultTopics.forEach(t=>{
+  const done=current.completed.includes(t.id);
+  box.innerHTML+=`
+   <div class="topic">
+    <div class="emoji">${t.emoji}</div>
+    <h3>${t.title}</h3>
+    <p class="muted small">${t.desc}</p>
+    <span class="tag">${done?"✓ Дууссан":"Судлах боломжтой"}</span>
+    <p><button onclick="openTopic(${t.id})">${done?"Дахин судлах":"Эхлэх →"}</button></p>
+   </div>`;
+ });
+}
+
+function openTopic(id){
+ currentTopic=defaultTopics.find(t=>t.id===id);
+ questionIndex=0;sessionCorrect=0;
+ document.getElementById("lessonBox").classList.remove("hidden");
+ document.getElementById("lessonContent").innerHTML=`
+  <h2>${currentTopic.emoji} ${currentTopic.title}</h2>
+  <p>${currentTopic.lesson}</p>
+  <div class="tag">МЭДЛЭГЭЭ ШАЛГАХ ТОГЛООМ</div>`;
+ document.getElementById("gameArea").innerHTML=`
+  <div class="question" id="question"></div>
+  <div id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <p class="muted small" id="questionCount"></p>`;
+ showQuestion();
+ document.getElementById("lessonBox").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion(){
+ const q=currentTopic.questions[questionIndex];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("questionCount").textContent=
+ "Асуулт "+(questionIndex+1)+" / "+currentTopic.questions.length;
+ document.getElementById("answers").innerHTML=q.a.map((a,i)=>
+ `<button class="answer" onclick="checkAnswer(${i})">${a}</button>`).join("");
+ document.getElementById("feedback").style.display="none";
+}
+
+function checkAnswer(i){
+ const q=currentTopic.questions[questionIndex];
+ const fb=document.getElementById("feedback");
+ fb.style.display="block";
+ if(i===q.correct){
+  sessionCorrect++;
+  fb.className="feedback good";
+  fb.textContent="✓ Зөв хариуллаа! "+q.why;
+ }else{
+  fb.className="feedback bad";
+  fb.textContent="Дахин бодоорой. Сэжүүр: "+q.why;
+ }
+ document.getElementById("answers").innerHTML=
+ `<button onclick="nextQuestion()">${questionIndex===currentTopic.questions.length-1?"Үр дүн харах":"Дараагийн асуулт →"}</button>`;
+}
+
+function nextQuestion(){
+ questionIndex++;
+ if(questionIndex<currentTopic.questions.length){showQuestion();return;}
+ const total=currentTopic.questions.length;
+ const earned=sessionCorrect*10;
+ const firstTime=!current.completed.includes(currentTopic.id);
+ if(firstTime){
+  current.completed.push(currentTopic.id);
+  current.tasks+=total;
+  current.score+=earned;
+  current.blocks+=sessionCorrect;
+  save();
+ }
+ updateStudent();
+ renderTopics();
+ document.getElementById("lessonContent").innerHTML=`
+  <h2>🏆 Даалгаврын үр дүн</h2>
+  <p>Зөв хариулт: <b>${sessionCorrect}/${total}</b></p>
+  <p>Цуглуулсан оноо: <b>${earned}</b></p>
+  <p>${firstTime?"Таны амжилт хадгалагдлаа!":"Энэ сэдвийг өмнө нь дуусгасан тул оноо дахин нэмэгдээгүй."}</p>
+  <button onclick="closeLesson()">Сэдвүүд рүү буцах</button>`;
+ document.getElementById("gameArea").innerHTML="";
+}
+
+function closeLesson(){
+ document.getElementById("lessonBox").classList.add("hidden");
+}
+
+function addStudent(){
+ const surname=document.getElementById("newSurname").value.trim();
+ const name=document.getElementById("newName").value.trim();
+ const cls=document.getElementById("newClass").value;
+ if(!surname||!name){alert("Овог, нэрээ оруулна уу.");return;}
+ if(students.some(s=>s.surname.toLowerCase()===surname.toLowerCase()
+ &&s.name.toLowerCase()===name.toLowerCase()&&s.className===cls)){
+  alert("Энэ сурагч бүртгэлтэй байна.");return;
+ }
+ students.push({id:Date.now(),surname,name,className:cls,
+ score:0,tasks:0,blocks:0,completed:[],notebook:"Шалгаагүй",grade:0});
+ save();renderAll();
+ document.getElementById("newSurname").value="";
+ document.getElementById("newName").value="";
+ alert("Сурагч амжилттай бүртгэгдлээ.");
+}
+
+function saveEvaluation(){
+ const id=Number(document.getElementById("evaluationStudent").value);
+ const s=students.find(x=>x.id===id);
+ if(!s){alert("Сурагч сонгоно уу.");return;}
+ const grade=Number(document.getElementById("notebookGrade").value);
+ if(!Number.isFinite(grade)||grade<0||grade>100){
+  alert("Үнэлгээг 0–100 хооронд оруулна уу.");return;
+ }
+ s.notebook=document.getElementById("notebookStatus").value;
+ s.grade=grade;
+ save();renderAll();
+ alert("Үнэлгээ хадгалагдлаа.");
+}
+
+function renderAll(){
+ const totalScore=students.reduce((a,s)=>a+s.score,0);
+ const totalTasks=students.reduce((a,s)=>a+s.tasks,0);
+ const avg=students.length?Math.round(totalScore/students.length):0;
+ document.getElementById("totalStudents").textContent=students.length;
+ document.getElementById("totalTasks").textContent=totalTasks;
+ document.getElementById("averageScore").textContent=avg;
+ document.getElementById("rStudents").textContent=students.length;
+ document.getElementById("rScore").textContent=totalScore;
+ document.getElementById("rTasks").textContent=totalTasks;
+
+ const select=document.getElementById("evaluationStudent");
+ const old=select.value;
+ select.innerHTML=students.map(s=>
+ `<option value="${s.id}">${s.surname} ${s.name} (${s.className})</option>`).join("");
+ if(students.some(s=>String(s.id)===old))select.value=old;
+
+ document.getElementById("studentTable").innerHTML=students.map(s=>`
+ <tr>
+ <td>${s.surname} ${s.name}</td>
+ <td>${s.className}</td>
+ <td>${s.score}</td>
+ <td>${s.tasks}</td>
+ <td>${s.notebook}</td>
+ <td>${s.grade}</td>
+ </tr>`).join("");
+
+ document.getElementById("progressList").innerHTML=students.map(s=>{
+  const percent=Math.round(s.completed.length/defaultTopics.length*100);
+  return `<div style="margin-bottom:18px">
+   <b>${s.surname} ${s.name}</b> <span class="muted small">${s.className}</span>
+   <div class="progress"><div style="width:${percent}%"></div></div>
+   <span class="muted small">${percent}% сэдэв дуусгасан · ${s.score} оноо</span>
+  </div>`;
+ }).join("")||"<p class='muted'>Одоогоор бүртгэлтэй сурагч алга.</p>";
+}
+
+renderAll();
+</script>
+</body>
+</html>
