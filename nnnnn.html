@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOCIAL QUEST | Нийгэм судлал</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --bg:#101827;
+  --panel:#1d293b;
+  --panel2:#26364c;
+  --green:#48d597;
+  --blue:#54a9ff;
+  --gold:#ffc857;
+  --text:#f3f6fc;
+  --muted:#a9b6c9;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Nunito',sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:16px 5%;background:#172337;
+ border-bottom:1px solid #34445b;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:23px;font-weight:900;color:var(--green)}
+.logo span{color:white}
+.user-info{color:var(--gold);font-weight:800}
+.container{max-width:1150px;margin:auto;padding:25px 18px}
+.card{
+ background:var(--panel);border:1px solid #35445b;
+ border-radius:17px;padding:22px;margin-bottom:18px;
+}
+h1,h2,h3{margin-top:0}
+.muted{color:var(--muted)}
+.btn{
+ padding:12px 20px;border-radius:10px;
+ background:var(--green);color:#10251e;font-weight:900;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn-blue{background:var(--blue);color:#071b30}
+.btn-dark{background:#35445b;color:white}
+.btn-gold{background:var(--gold);color:#342500}
+input,select{
+ background:#101b2b;border:1px solid #465873;
+ color:white;padding:13px;border-radius:9px;width:100%;
+ margin:7px 0 15px;
+}
+label{font-weight:800}
+.hero{
+ padding:35px;border-radius:20px;
+ background:linear-gradient(120deg,#214d55,#263c68);
+ margin-bottom:22px;
+}
+.hero h1{font-size:32px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:18px 0;
+}
+.stat{
+ background:var(--panel2);padding:17px;border-radius:13px;
+ text-align:center;
+}
+.stat strong{display:block;font-size:26px;color:var(--gold)}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.chapter{
+ background:var(--panel);border:1px solid #35445b;
+ border-radius:15px;padding:20px;transition:.2s;
+}
+.chapter:hover{transform:translateY(-4px);border-color:var(--green)}
+.chapter .emoji{font-size:38px}
+.progress{
+ height:9px;background:#101b2b;border-radius:20px;overflow:hidden;
+ margin:12px 0;
+}
+.progress div{height:100%;background:var(--green);width:0}
+.option{
+ display:block;width:100%;text-align:left;
+ background:#26364c;color:white;padding:14px;
+ border-radius:10px;margin:10px 0;border:1px solid #42536c;
+}
+.option:hover{border-color:var(--green)}
+.option:disabled{opacity:.8;cursor:default}
+.feedback{padding:15px;border-radius:10px;margin:15px 0}
+.correct{background:#174b39;color:#9effd0}
+.wrong{background:#542e35;color:#ffc1c8}
+.nav{
+ display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px
+}
+.house{
+ background:#172337;border:2px dashed #65758d;
+ border-radius:15px;padding:18px;min-height:180px;
+ display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
+}
+.block{
+ min-height:48px;background:#35445b;border-radius:6px;
+ display:grid;place-items:center;font-size:25px;
+}
+.shop{display:flex;gap:12px;flex-wrap:wrap}
+.shop button{background:#35445b;color:white;padding:13px;border-radius:10px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #405069;text-align:left}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:600px){
+ .stats{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:25px}
+ header{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⛏ SOCIAL <span>QUEST</span></div>
+ <div id="userInfo" class="user-info"></div>
+</header>
+
+<!-- НЭВТРЭХ -->
+<section id="login" class="container">
+ <div class="hero">
+  <h1>🌍 SOCIAL QUEST-д тавтай морил!</h1>
+  <p>Мэдлэгээ сорь. Даалгавраа биелүүл. Өөрийн ертөнцийг бүтээ!</p>
+ </div>
+ <div class="card" style="max-width:470px;margin:auto">
+  <h2>🎮 Сурагчийн нэвтрэх хэсэг</h2>
+  <label>Овог, нэр</label>
+  <input id="studentName" placeholder="Овог нэрээ бичнэ үү">
+  <label>Анги</label>
+  <select id="studentClass">
+   <option value="">Анги сонгох</option>
+   <option>8-1</option><option>8-2</option>
+   <option>8-3</option><option>8-4</option>
+   <option>8-5</option>
+  </select>
+  <button class="btn" style="width:100%" onclick="loginStudent()">НЭВТРЭХ →</button>
+  <p class="muted">Өөрийн нэр, ангиа зөв оруулна уу.</p>
+  <hr>
+  <button class="btn btn-dark" onclick="showAdminLogin()">👩‍🏫 Багшийн хэсэг</button>
+ </div>
+</section>
+
+<!-- СУРАГЧИЙН НҮҮР -->
+<main id="dashboard" class="container hidden">
+ <div class="hero">
+  <h1>Сайн уу, <span id="welcomeName"></span>! 👋</h1>
+  <p>Өнөөдөр ямар мэдлэг эзэмших вэ?</p>
+  <div class="stats">
+   <div class="stat">⭐ Оноо<strong id="score">0</strong></div>
+   <div class="stat">🧱 Блок<strong id="blocks">0</strong></div>
+   <div class="stat">🏆 Амжилт<strong id="completed">0</strong></div>
+  </div>
+ </div>
+
+ <div class="nav">
+  <button class="btn" onclick="showPage('lessons')">📚 Хичээлүүд</button>
+  <button class="btn btn-blue" onclick="showPage('myhouse')">🏠 Миний ертөнц</button>
+  <button class="btn btn-gold" onclick="showPage('ranking')">🏆 Амжилт</button>
+  <button class="btn btn-dark" onclick="logout()">Гарах</button>
+ </div>
+
+ <section id="lessons">
+  <h2>📚 Судлах бүлэг, сэдвүүд</h2>
+  <p class="muted">Сэдвээ сонгон мэдлэгээ бататгаарай.</p>
+  <div id="chapterList" class="grid"></div>
+ </section>
+
+ <section id="myhouse" class="hidden">
+  <h2>🏠 Миний Minecraft ертөнц</h2>
+  <div class="card">
+   <h3>Миний бүтээсэн байшин</h3>
+   <div id="house" class="house"></div>
+   <p class="muted">Даалгавар амжилттай биелүүлэх тусам блок цуглуулна.</p>
+  </div>
+  <div class="card">
+   <h3>🧱 Блок ашиглан бүтээх</h3>
+   <div class="shop">
+    <button onclick="build('🟫')">🟫 Газар — 1 блок</button>
+    <button onclick="build('🟩')">🟩 Өвс — 1 блок</button>
+    <button onclick="build('🪟')">🪟 Цонх — 2 блок</button>
+    <button onclick="build('🚪')">🚪 Хаалга — 2 блок</button>
+    <button onclick="build('🏠')">🏠 Байшин — 5 блок</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="ranking" class="hidden">
+  <h2>🏆 Миний амжилт</h2>
+  <div class="card" id="myAchievement"></div>
+  <div class="card">
+   <h3>📊 Ангийн сурагчдын оноо</h3>
+   <div id="rankingList"></div>
+  </div>
+ </section>
+
+ <section id="activity" class="hidden">
+  <button class="btn btn-dark" onclick="showPage('lessons')">← Буцах</button>
+  <div class="card">
+   <div id="lessonContent"></div>
+   <div id="questionArea"></div>
+   <div id="feedbackArea"></div>
+   <button id="nextBtn" class="btn hidden" onclick="nextQuestion()">Дараагийн даалгавар →</button>
+  </div>
+ </section>
+</main>
+
+<!-- БАГШ -->
+<section id="adminLogin" class="container hidden">
+ <div class="card" style="max-width:430px;margin:auto">
+  <h2>👩‍🏫 Багшийн нэвтрэх хэсэг</h2>
+  <input id="adminPassword" type="password" placeholder="Нууц үг">
+  <button class="btn" onclick="adminLogin()">Нэвтрэх</button>
+  <button class="btn btn-dark" onclick="backLogin()">Буцах</button>
+  <p class="muted">Демо нууц үг: 1234</p>
+ </div>
+</section>
+
+<section id="adminPanel" class="container hidden">
+ <div class="hero">
+  <h1>👩‍🏫 Багшийн удирдлагын самбар</h1>
+  <p>Сурагчдын гүйцэтгэл, оноо, ахиц</p>
+ </div>
+ <div class="stats">
+  <div class="stat">Сурагч<strong id="totalStudents">0</strong></div>
+  <div class="stat">Нийт оноо<strong id="totalPoints">0</strong></div>
+  <div class="stat">Даалгавар<strong id="totalTasks">0</strong></div>
+ </div>
+ <div class="card">
+  <h3>📋 Сурагчдын мэдээлэл</h3>
+  <div style="overflow-x:auto">
+   <table>
+    <thead><tr><th>Нэр</th><th>Анги</th><th>Оноо</th><th>Блок</th><th>Даалгавар</th></tr></thead>
+    <tbody id="studentTable"></tbody>
+   </table>
+  </div>
+ </div>
+ <button class="btn btn-blue" onclick="exportData()">⬇ Excel-д нээх CSV татах</button>
+ <button class="btn btn-dark" onclick="backLogin()">Гарах</button>
+</section>
+
+<footer>© 2026 SOCIAL QUEST | Суралцахуйг тоглоомоор</footer>
+
+<script>
+const chapters = [
+ {
+  id:1,icon:"🌍",title:"1. Нийгэм ба соёл",
+  description:"Нийгэм, соёлын ойлголт, үнэт зүйл, хэм хэмжээ",
+  content:"Соёл гэдэг нь тухайн нийгмийн хүмүүсийн бүтээсэн үнэт зүйл, мэдлэг, итгэл үнэмшил, зан заншил, хэм хэмжээний цогц юм. Соёл нь материаллаг болон материаллаг бус хэлбэртэй.",
+  questions:[
+   {q:"Соёл гэж юуг хэлэх вэ?",a:["Зөвхөн урлагийг","Нийгмийн бүтээсэн үнэт зүйл, мэдлэг, хэм хэмжээний цогцыг","Зөвхөн хувцаслалтыг"],correct:1,tip:"Соёл нь хүний бүтээсэн биет болон биет бус зүйлсийг хамардаг."},
+   {q:"Албан ёсны хэм хэмжээ аль нь вэ?",a:["Хууль","Мэндлэх заншил","Ахмадаа хүндлэх"],correct:0,tip:"Хууль нь төрөөс тогтоосон албан ёсны хэм хэмжээ юм."},
+   {q:"Албан бус хэм хэмжээний жишээ аль вэ?",a:["Үндсэн хууль","Замын хөдөлгөөний дүрэм","Мэндлэх ёс"],correct:2,tip:"Мэндлэх ёс нь нийгэмд хэвшсэн зан заншил юм."}
+  ]
+ },
+ {
+  id:2,icon:"👨‍👩‍👧",title:"2. Гэр бүл ба соёл",
+  description:"Гэр бүлийн олон янз байдал, уламжлал",
+  content:"Гэр бүл нь нийгмийн үндсэн нэгж юм. Гэр бүл бүр өөрийн уламжлал, үнэт зүйл, амьдралын хэв маягтай байж болно. Бусдын ялгаатай байдлыг хүндэтгэх нь чухал.",
+  questions:[
+   {q:"Гэр бүл нийгэмд ямар үүрэгтэй вэ?",a:["Хүүхдийг нийгэмшүүлэх","Зөвхөн эд зүйл үйлдвэрлэх","Зөвхөн амрах"],correct:0,tip:"Гэр бүл хүүхдэд анхны хүмүүжил, үнэт зүйл, хэм хэмжээг эзэмшүүлдэг."},
+   {q:"Соёлын олон янз байдлыг хэрхэн хүндэтгэх вэ?",a:["Бусдыг ялгаварлах","Ялгаатай зан заншлыг ойлгож хүлээн зөвшөөрөх","Өөрийн соёлыг тулгах"],correct:1,tip:"Харилцан ойлголцол, хүндэтгэл чухал."}
+  ]
+ },
+ {
+  id:3,icon:"⚖️",title:"3. Нийгмийн харилцаа",
+  description:"Харилцаа, хамтын ажиллагаа, дүрэм",
+  content:"Нийгмийн харилцаа нь хүмүүсийн хооронд үүсэх харилцан үйлчлэл юм. Хамтын ажиллагаа нь нийтлэг зорилгод хүрэхэд тусалдаг.",
+  questions:[
+   {q:"Хамтын ажиллагааны гол шинж аль вэ?",a:["Хамтран зорилго биелүүлэх","Бусдыг үл тоомсорлох","Зөвхөн өөрийнхөөрөө байх"],correct:0,tip:"Хамтын ажиллагаанд хүмүүс нэг зорилгын төлөө оролцдог."},
+   {q:"Нийгмийн дүрэм ямар ач холбогдолтой вэ?",a:["Зөрчил нэмэгдүүлэх","Харилцааг зохицуулах","Хүмүүсийг тусгаарлах"],correct:1,tip:"Дүрэм нь нийгмийн харилцааг зохицуулдаг."}
+  ]
+ },
+ {
+  id:4,icon:"🏛️",title:"4. Төр ба иргэн",
+  description:"Иргэний эрх, үүрэг, оролцоо",
+  content:"Иргэн нь хуульд заасан эрх, үүрэгтэй. Иргэд нийгмийн амьдралд оролцож, нийтлэг асуудлыг шийдвэрлэхэд хувь нэмэр оруулдаг.",
+  questions:[
+   {q:"Иргэний үүргийн жишээ аль вэ?",a:["Хууль биелүүлэх","Бусдын эрхийг зөрчих","Нийтийн өмчийг эвдэх"],correct:0,tip:"Хууль сахих нь иргэний үндсэн үүргийн нэг."},
+   {q:"Иргэдийн оролцоо ямар ач холбогдолтой вэ?",a:["Нийгмийн асуудлыг хамтран шийдэх","Хариуцлагаас зугтах","Бусдыг оролцуулахгүй байх"],correct:0,tip:"Иргэдийн оролцоо нь шийдвэр гаргалтыг илүү хүртээмжтэй болгодог."}
+  ]
+ }
+];
+
+let currentUser=null;
+let currentChapter=null;
+let questionIndex=0;
+let answered=false;
+
+function getData(){
+ return JSON.parse(localStorage.getItem("socialQuestData")||"{}");
+}
+function saveData(data){
+ localStorage.setItem("socialQuestData",JSON.stringify(data));
+}
+function loginStudent(){
+ const name=document.getElementById("studentName").value.trim();
+ const cls=document.getElementById("studentClass").value;
+ if(!name||!cls){alert("Нэр болон ангиа оруулна уу!");return;}
+ const data=getData();
+ const key=name.toLowerCase()+"_"+cls;
+ if(!data[key])data[key]={
+  name,className:cls,score:0,blocks:0,completed:0,
+  house:[],done:[]
+ };
+ currentUser=key;
+ saveData(data);
+ openDashboard();
+}
+function openDashboard(){
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("adminLogin").classList.add("hidden");
+ document.getElementById("adminPanel").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ const u=getData()[currentUser];
+ document.getElementById("welcomeName").textContent=u.name;
+ document.getElementById("userInfo").textContent=u.className;
+ renderStats();
+ renderChapters();
+ showPage("lessons");
+}
+function renderStats(){
+ const u=getData()[currentUser];
+ document.getElementById("score").textContent=u.score;
+ document.getElementById("blocks").textContent=u.blocks;
+ document.getElementById("completed").textContent=u.completed;
+}
+function renderChapters(){
+ const u=getData()[currentUser];
+ document.getElementById("chapterList").innerHTML=chapters.map(c=>{
+  const done=u.done.includes(c.id);
+  return `<div class="chapter">
+   <div class="emoji">${c.icon}</div>
+   <h3>${c.title}</h3>
+   <p class="muted">${c.description}</p>
+   <div class="progress"><div style="width:${done?100:0}%"></div></div>
+   <p>${done?"✅ Дууссан":"🔒 Судлах боломжтой"}</p>
+   <button class="btn" onclick="startChapter(${c.id})">${done?"Дахин ажиллах":"Эхлэх →"}</button>
+  </div>`;
+ }).join("");
+}
+function showPage(page){
+ ["lessons","myhouse","ranking","activity"].forEach(id=>
+  document.getElementById(id).classList.toggle("hidden",id!==page)
+ );
+ if(page==="myhouse")renderHouse();
+ if(page==="ranking")renderRanking();
+}
+function startChapter(id){
+ currentChapter=chapters.find(c=>c.id===id);
+ questionIndex=0;
+ answered=false;
+ document.getElementById("lessonContent").innerHTML=
+ `<h2>${currentChapter.icon} ${currentChapter.title}</h2>
+ <p>${currentChapter.content}</p><hr><h3>🎯 Даалгавар</h3>
+ <p class="muted">Асуулт бүрт зөв хариулж 10 оноо, 1 блок аваарай!</p>`;
+ showPage("activity");
+ renderQuestion();
+}
+function renderQuestion(){
+ const q=currentChapter.questions[questionIndex];
+ answered=false;
+ document.getElementById("feedbackArea").innerHTML="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("questionArea").innerHTML=
+ `<h3>${questionIndex+1}. ${q.q}</h3>
+ ${q.a.map((a,i)=>`<button class="option" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}`;
+}
+function checkAnswer(index){
+ if(answered)return;
+ answered=true;
+ const q=currentChapter.questions[questionIndex];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.correct)b.style.borderColor="#48d597";
+  if(i===index&&index!==q.correct)b.style.borderColor="#ff7373";
+ });
+ const data=getData();
+ const u=data[currentUser];
+ if(index===q.correct){
+  u.score+=10;u.blocks+=1;
+  document.getElementById("feedbackArea").innerHTML=
+  `<div class="feedback correct">🎉 Маш сайн! Зөв хариуллаа! +10 оноо, +1 блок</div>`;
+ }else{
+  document.getElementById("feedbackArea").innerHTML=
+  `<div class="feedback wrong">💡 Дахин судлаарай.<br>${q.tip}</div>`;
+ }
+ saveData(data);
+ renderStats();
+ document.getElementById("nextBtn").classList.remove("hidden");
+ document.getElementById("nextBtn").textContent=
+ questionIndex===currentChapter.questions.length-1?"Бүлэг дуусгах ✓":"Дараагийн асуулт →";
+}
+function nextQuestion(){
+ if(questionIndex<currentChapter.questions.length-1){
+  questionIndex++;renderQuestion();
+ }else{
+  const data=getData();
+  const u=data[currentUser];
+  if(!u.done.includes(currentChapter.id)){
+   u.done.push(currentChapter.id);
+   u.completed++;
+   u.score+=10;
+   u.blocks+=2;
+  }
+  saveData(data);
+  alert("🏆 Баяр хүргэе! Та бүлгийг амжилттай дуусгалаа. +10 оноо, +2 блок!");
+  renderStats();renderChapters();showPage("lessons");
+ }
+}
+function renderHouse(){
+ const u=getData()[currentUser];
+ document.getElementById("house").innerHTML=
+ Array.from({length:15},(_,i)=>
+ `<div class="block">${u.house[i]||" "}</div>`).join("");
+}
+function build(symbol){
+ const costs={"🟫":1,"🟩":1,"🪟":2,"🚪":2,"🏠":5};
+ const data=getData();
+ const u=data[currentUser];
+ const cost=costs[symbol];
+ if(u.blocks<cost){alert("Блок хүрэлцэхгүй байна! Даалгавар биелүүлээрэй.");return;}
+ if(u.house.length>=15){alert("Байшингийн зай дүүрсэн байна!");return;}
+ u.blocks-=cost;u.house.push(symbol);
+ saveData(data);renderHouse();renderStats();
+}
+function renderRanking(){
+ const data=getData();
+ const u=data[currentUser];
+ document.getElementById("myAchievement").innerHTML=
+ `<h3>🌟 ${u.name}</h3>
+ <p>Оноо: ${u.score} | Блок: ${u.blocks}</p>
+ <p>Дуусгасан бүлэг: ${u.completed}</p>`;
+ const list=Object.values(data).filter(x=>x.className===u.className)
+ .sort((a,b)=>b.score-a.score);
+ document.getElementById("rankingList").innerHTML=list.map((x,i)=>
+ `<p>${i+1}. ${x.name} — ⭐ ${x.score}</p>`).join("");
+}
+function logout(){
+ currentUser=null;
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("userInfo").textContent="";
+}
+function showAdminLogin(){
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("adminLogin").classList.remove("hidden");
+}
+function backLogin(){
+ ["adminPanel","adminLogin","dashboard"].forEach(id=>
+ document.getElementById(id).classList.add("hidden"));
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("userInfo").textContent="";
+}
+function adminLogin(){
+ if(document.getElementById("adminPassword").value!=="1234"){
+  alert("Нууц үг буруу байна!");return;
+ }
+ document.getElementById("adminLogin").classList.add("hidden");
+ document.getElementById("adminPanel").classList.remove("hidden");
+ renderAdmin();
+}
+function renderAdmin(){
+ const data=Object.values(getData());
+ document.getElementById("totalStudents").textContent=data.length;
+ document.getElementById("totalPoints").textContent=
+ data.reduce((s,u)=>s+u.score,0);
+ document.getElementById("totalTasks").textContent=
+ data.reduce((s,u)=>s+u.completed,0);
+ document.getElementById("studentTable").innerHTML=data.map(u=>
+ `<tr><td>${u.name}</td><td>${u.className}</td>
+ <td>${u.score}</td><td>${u.blocks}</td><td>${u.completed}</td></tr>`
+ ).join("");
+}
+function exportData(){
+ const data=Object.values(getData());
+ const rows=[["Нэр","Анги","Оноо","Блок","Дуусгасан бүлэг"]];
+ data.forEach(u=>rows.push([u.name,u.className,u.score,u.blocks,u.completed]));
+ const csv="\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="social-quest-results.csv";a.click();
+ URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
